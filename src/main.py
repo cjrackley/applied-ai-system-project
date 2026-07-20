@@ -20,26 +20,41 @@ def main() -> None:
     for song in songs:
         print(f"{song['title']}")
         print()
-    # Taste profile modeled on "Feel Good Inc" by Gorillaz.
-    user_prefs = {
-        "genre": "alternative",
-        "mood": "moody",
-        "energy": 0.70,
-        "valence": 0.77,
-        "acousticness": 0.01,
-        "tempo_bpm": 139,
+    # A few taste profiles, each leaning toward a different genre. The numeric
+    # values are chosen to sit near that genre's tracks in the catalog.
+    profiles = {
+        "Rock fan": {
+            "genre": "rock",
+            "mood": "intense",
+            "energy": 0.90,
+            "valence": 0.45,
+            "acousticness": 0.10,
+            "tempo_bpm": 150,
+        },
+        "Pop fan": {
+            "genre": "pop",
+            "mood": "happy",
+            "energy": 0.80,
+            "valence": 0.85,
+            "acousticness": 0.15,
+            "tempo_bpm": 120,
+        },
+        "Jazz fan": {
+            "genre": "jazz",
+            "mood": "relaxed",
+            "energy": 0.38,
+            "valence": 0.70,
+            "acousticness": 0.88,
+            "tempo_bpm": 90,
+        },
     }
 
-    recommendations = recommend_songs(user_prefs, songs, k=5)
-
-    print("\nTop recommendations:\n")
-    for rec in recommendations:
-        # You decide the structure of each returned item.
-        # A common pattern is: (song, score, explanation)
-        song, score, explanation = rec
-        print(f"{song['title']} - Score: {score:.2f}")
-        print(f"Because: {explanation}")
-        print()
+    for name, user_prefs in profiles.items():
+        print(f"\n=== {name} — top recommendations ===\n")
+        for song, score, explanation in recommend_songs(user_prefs, songs, k=5):
+            print(f"{song['title']} - Score: {score:.2f}")
+            print(f"Because: {explanation}")
+            print()
 
 
 if __name__ == "__main__":

@@ -168,6 +168,65 @@ Because: energy close (0.82 vs 0.70), valence close (0.84 vs 0.77)
 
 ---
 
+## Example Profile Output
+
+```
+=== Rock fan — top recommendations ===
+
+Storm Runner - Score: 0.99
+Because: energy close (0.91 vs 0.90), valence close (0.48 vs 0.45), acousticness close (0.10 vs 0.10), tempo close (152 vs 150 bpm), genre matches (rock), mood matches (intense)
+
+Gym Hero - Score: 0.75
+Because: energy close (0.93 vs 0.90), acousticness close (0.05 vs 0.10), mood matches (intense)
+
+Riot in Aisle Nine - Score: 0.65
+Because: energy close (0.96 vs 0.90), valence close (0.40 vs 0.45), acousticness close (0.07 vs 0.10)
+
+Neon Rainfall - Score: 0.60
+Because: energy close (0.95 vs 0.90), acousticness close (0.06 vs 0.10)
+
+Empire of Dust - Score: 0.60
+Because: energy close (0.97 vs 0.90), acousticness close (0.03 vs 0.10)
+
+
+=== Pop fan — top recommendations ===
+
+Sunrise City - Score: 0.99
+Because: energy close (0.82 vs 0.80), valence close (0.84 vs 0.85), acousticness close (0.18 vs 0.15), tempo close (118 vs 120 bpm), genre matches (pop), mood matches (happy)
+
+Rooftop Lights - Score: 0.80
+Because: energy close (0.76 vs 0.80), valence close (0.81 vs 0.85), tempo close (124 vs 120 bpm), mood matches (happy)
+
+Palm Street Carnival - Score: 0.79
+Because: energy close (0.84 vs 0.80), valence close (0.88 vs 0.85), acousticness close (0.28 vs 0.15), mood matches (happy)
+
+Gym Hero - Score: 0.78
+Because: energy close (0.93 vs 0.80), valence close (0.77 vs 0.85), acousticness close (0.05 vs 0.15), tempo close (132 vs 120 bpm), genre matches (pop)
+
+Neon Rainfall - Score: 0.62
+Because: energy close (0.95 vs 0.80), valence close (0.74 vs 0.85), acousticness close (0.06 vs 0.15), tempo close (128 vs 120 bpm)
+
+
+=== Jazz fan — top recommendations ===
+
+Coffee Shop Stories - Score: 0.99
+Because: energy close (0.37 vs 0.38), valence close (0.71 vs 0.70), acousticness close (0.89 vs 0.88), tempo close (90 vs 90 bpm), genre matches (jazz), mood matches (relaxed)
+
+Library Rain - Score: 0.65
+Because: energy close (0.35 vs 0.38), valence close (0.60 vs 0.70), acousticness close (0.86 vs 0.88)
+
+Focus Flow - Score: 0.65
+Because: energy close (0.40 vs 0.38), valence close (0.59 vs 0.70), acousticness close (0.78 vs 0.88), tempo close (80 vs 90 bpm)
+
+Paper Boats - Score: 0.63
+Because: energy close (0.33 vs 0.38), acousticness close (0.82 vs 0.88), tempo close (104 vs 90 bpm)
+
+Spacewalk Thoughts - Score: 0.63
+Because: energy close (0.28 vs 0.38), valence close (0.65 vs 0.70), acousticness close (0.92 vs 0.88)
+```
+
+---
+
 ## Experiments You Tried
 
 Use this section to document the experiments you ran. For example:
