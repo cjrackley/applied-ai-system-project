@@ -13,10 +13,22 @@ from recommender import load_songs, recommend_songs
 
 
 def main() -> None:
-    songs = load_songs("data/songs.csv") 
+    songs = load_songs("data/songs.csv")
 
-    # Starter example profile
-    user_prefs = {"genre": "pop", "mood": "happy", "energy": 0.8}
+    print("Total songs: " + str(len(songs)))
+    print("Listed Songs")
+    for song in songs:
+        print(f"{song['title']}")
+        print()
+    # Taste profile modeled on "Feel Good Inc" by Gorillaz.
+    user_prefs = {
+        "genre": "alternative",
+        "mood": "moody",
+        "energy": 0.70,
+        "valence": 0.77,
+        "acousticness": 0.01,
+        "tempo_bpm": 139,
+    }
 
     recommendations = recommend_songs(user_prefs, songs, k=5)
 
