@@ -10,7 +10,7 @@ The Music Recommender App is a streamlit based ui project that takes the element
 
 ## Architecture Overview
 
-The system diagram lives in [docs/system_flow.mmd](system_flow.mmd) and has two halves.
+The system diagram lives in [diagrams/system_flow.mmd](system_flow.mmd) and has two halves.
 
 **Build-time flow (request → AI → code).** A user request ("build the adaptive layer / UI") goes to Claude Code, which automatically loads the project rules in `CLAUDE.md` (protected files, quality gates, domain rules) and delegates the build to a custom `recommender-builder` agent. That agent reads the spec (`docs/build_spec.md`), the read-only core (`src/recommender.py`), and the real catalog (`data/songs.csv`), then writes `adaptive.py` and its frozen test file `tests/test_adaptive.py`. Work passes through two test gates: the adaptive tests must pass before the UI is started (failures are fixed in the implementation, never in the tests), and the finished `app.py` must clear the final gates — `ruff check .` with zero issues and the full `pytest tests/` suite, including the untouched ground-truth tests for the core.
 
