@@ -19,3 +19,33 @@ id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness
 18,Palm Street Carnival,Los Corales,latin,happy,0.84,100,0.88,0.91,0.28
 19,Riot in Aisle Nine,Static Teeth,punk,angry,0.96,168,0.40,0.55,0.07
 20,Sunset Overpass,The Marigolds,country,hopeful,0.55,112,0.72,0.60,0.55
+21,Vapor Trails Home,Neon Echo,synthwave,nostalgic,0.68,105,0.52,0.70,0.20
+22,Terrace Garden,LoRoom,lofi,relaxed,0.31,68,0.63,0.55,0.80
+23,Chalkboard Summer,Indigo Parade,indie pop,nostalgic,0.61,116,0.69,0.72,0.42
+24,Static Bloom,Voltline,rock,moody,0.78,140,0.38,0.58,0.15
+25,Copper Skyline,Blocktape,hip hop,confident,0.70,92,0.61,0.83,0.14
+26,Velvet Undertow,Vera Lune,r&b,romantic,0.52,84,0.64,0.74,0.30
+27,Glass Harbor,Orbit Bloom,ambient,focused,0.22,66,0.50,0.35,0.90
+28,Last Train Waltz,Slow Stereo,jazz,melancholic,0.30,74,0.36,0.48,0.88
+29,Firefly Parade,Los Corales,latin,energetic,0.87,104,0.90,0.93,0.24
+30,Broken Compass,Hazel Grove,folk,sad,0.29,86,0.30,0.38,0.85
+31,Overdrive Heartbeat,Pulsewidth,edm,energetic,0.92,126,0.79,0.89,0.08
+32,First Light Sonata,Anton Reyes,classical,hopeful,0.27,70,0.58,0.25,0.93
+33,Rusted Halo,Ashfall Choir,metal,angry,0.94,164,0.25,0.47,0.04
+34,Ninety Degrees North,Static Teeth,punk,aggressive,0.95,172,0.35,0.52,0.06
+35,Dust on the Dial,Ruby Mercer,blues,nostalgic,0.36,79,0.42,0.43,0.75
+36,Two-Lane Prayer,The Marigolds,country,sad,0.44,98,0.39,0.50,0.66
+37,Sugar Static,Max Pulse,pop,energetic,0.89,122,0.82,0.86,0.09
+38,Quiet Hours,Paper Lanterns,lofi,focused,0.38,76,0.57,0.59,0.74
+39,Meteor Season,Neon Echo,synthwave,intense,0.83,120,0.46,0.76,0.12
+40,Cliffside Chorus,Indigo Parade,indie pop,hopeful,0.64,114,0.75,0.68,0.40
+41,Marble Steps,Anton Reyes,classical,focused,0.24,62,0.45,0.22,0.94
+42,Alley Cat Strut,Slow Stereo,jazz,confident,0.58,108,0.70,0.65,0.60
+43,Low Tide Letters,Hazel Grove,folk,romantic,0.34,94,0.62,0.42,0.84
+44,Circuit Breaker,Pulsewidth,edm,intense,0.97,140,0.55,0.87,0.05
+45,Basement Anthem,Static Teeth,punk,angry,0.93,160,0.33,0.50,0.08
+46,Silver Thread,Vera Lune,r&b,moody,0.46,90,0.44,0.69,0.36
+47,Harvest Smoke,The Marigolds,country,nostalgic,0.50,106,0.58,0.56,0.62
+48,Iron Lullaby,Ashfall Choir,metal,moody,0.80,144,0.28,0.46,0.10
+49,Corner Booth,Ruby Mercer,blues,relaxed,0.41,85,0.47,0.44,0.72
+50,Skyline Confetti,Max Pulse,pop,happy,0.85,126,0.86,0.84,0.11

@@ -1,0 +1,66 @@
+flowchart TD
+
+    %% ============================================================
+    %% Music Recommender — system & data-flow diagram
+    %% Part 1: build-time flow (user request -> AI -> code)
+    %% Part 2: runtime flow (data through the Streamlit app)
+    %% Test gates shown where results are checked.
+    %% ============================================================
+
+    subgraph BUILD ["Build-time flow: request → AI → code"]
+        U["User request:<br/>build the adaptive layer / UI"] --> CC["Claude Code<br/>(main AI)"]
+        CM["CLAUDE.md<br/>project rules · protected files · quality gates"] -. "1: loaded automatically into context" .-> CC
+        CC -- "2: delegates build work" --> AG["recommender-builder agent<br/>.claude/agents/recommender-builder.md"]
+
+        SPEC["docs/build_spec.md<br/>(the spec)"] -. "3: reads in full" .-> AG
+        CORE["src/recommender.py<br/>core scoring logic — READ ONLY"] -. "reads, never modifies" .-> AG
+        CSV1[("data/songs.csv<br/>catalog")] -. "inspects real data" .-> AG
+
+        AG -- "4: writes" --> AD["adaptive.py<br/>adjust_preferences()"]
+        AG -- "5: writes from the SPEC,<br/>then file is FROZEN" --> TA["tests/test_adaptive.py"]
+        AD --> GATE1{"TEST GATE:<br/>pytest tests/<br/>adaptive tests pass?"}
+        TA --> GATE1
+        GATE1 -- "fail: fix adaptive.py,<br/>never the tests" --> AD
+        GATE1 -- "pass" --> APP["6: app.py<br/>Streamlit UI"]
+
+        APP --> GATE2{"FINAL GATES:<br/>ruff check . = 0 issues<br/>pytest tests/ = all pass<br/>(incl. tests/test_recommender.py,<br/>ground truth for the core)"}
+        GATE2 -- "fail: fix implementation" --> APP
+        GATE2 -- "pass" --> DONE["Report to user:<br/>files created · test counts · ruff results"]
+    end
+
+    subgraph RUN ["Runtime flow: data through the app"]
+        CSV2[("data/songs.csv")] -- "load_songs() · once per session" --> CAT["Catalog in session_state<br/>derived: genre options, mood options,<br/>tempo range (min/max BPM)"]
+
+        CAT --> UI["Preferences panel<br/>genre, mood, energy, valence,<br/>acousticness, tempo sliders"]
+        UI -- "Save Preferences<br/>(validates genre + mood)" --> EP["entered_prefs — the ANCHOR<br/>(never auto-modified)"]
+        EP -- "reset copy" --> EFF["effective_prefs<br/>(what the scorer actually sees)"]
+
+        EFF -- "recommend_songs(effective_prefs, songs, k=all)<br/>src/recommender.py" --> RANK["Ranked list cached<br/>in session_state"]
+        RANK -- "filter out liked → top 15" --> AVAIL["Available songs panel<br/>title · artist · score · explanation · like"]
+
+        AVAIL -- "like a song<br/>(no rerank, backfill row)" --> LIKED["Liked songs panel<br/>(= the playlist)"]
+        LIKED -- "Remove<br/>(no recompute)" --> AVAIL
+        LIKED -- "Update Liked Songs" --> ADJ["adjust_preferences(entered_prefs,<br/>liked, tempo_range) — adaptive.py<br/>band = anchor ± 25% of range,<br/>then validity clamp"]
+        EP -. "always the anchor —<br/>adjustments never compound" .-> ADJ
+        ADJ -- "new effective_prefs → rerank" --> EFF
+    end
+
+    DONE -. "app.py is the runtime entry point" .-> CSV2
+
+    %% ---- styling ----
+    classDef ai fill:#dce9f7,stroke:#3b6ea5,color:#1c355a
+    classDef rules fill:#f6e3d7,stroke:#a85632,color:#5c2d15
+    classDef gate fill:#ddefe3,stroke:#2e7d4f,color:#1d4a30
+    classDef artifact fill:#f4f4f0,stroke:#8a8f99,color:#22252b
+    classDef data fill:#efeaf6,stroke:#7a5fa0,color:#3a2b52
+    classDef state fill:#f6e3d7,stroke:#a85632,color:#5c2d15
+    classDef ui fill:#f4f4f0,stroke:#8a8f99,color:#22252b
+
+    class U,CC,AG ai
+    class CM,CORE,TA rules
+    class GATE1,GATE2,DONE gate
+    class SPEC,AD,APP artifact
+    class CSV1,CSV2,CAT data
+    class EP,EFF,RANK state
+    class ADJ ai
+    class UI,AVAIL,LIKED ui
